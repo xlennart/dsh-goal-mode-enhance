@@ -20,6 +20,7 @@ import {
 export class GoalModeSettingsPolicy {
   /** Reactive visibility source for the Settings row and the composer entry. */
   readonly composerEntryVisible: SnapshotStore<boolean> = createSnapshotStore(DEFAULT_COMPOSER_ENTRY_VISIBLE)
+  private pendingWrite?: symbol
   private readonly host: ConfigForm<GoalModeSettings> | undefined
 
   /**
@@ -32,6 +33,7 @@ export class GoalModeSettingsPolicy {
     this.host = host
     if (host !== undefined) {
       const adopt = (): void => {
+        if (this.pendingWrite) return
         const section = host.getSnapshot().value
         if (section === undefined || this.composerEntryVisible.getSnapshot() === section.composerEntryVisible) return
         this.composerEntryVisible.set(section.composerEntryVisible)
@@ -49,6 +51,18 @@ export class GoalModeSettingsPolicy {
   setComposerEntryVisible(visible: boolean): void {
     if (this.composerEntryVisible.getSnapshot() === visible) return
     this.composerEntryVisible.set(visible)
-    void this.host?.set(COMPOSER_ENTRY_FIELD, visible)
+    const host = this.host
+    if (!host) return
+
+    // ConfigForm queues writes. Ignore intermediate snapshots until the
+    // most recent click settles, then reconcile even if the write failed.
+    const ticket = this.pendingWrite = Symbol()
+    const settle = (): void => {
+      if (this.pendingWrite !== ticket) return
+      this.pendingWrite = undefined
+      const persisted = host.getSnapshot().value?.composerEntryVisible
+      if (persisted !== undefined) this.composerEntryVisible.set(persisted)
+    }
+    void host.set(COMPOSER_ENTRY_FIELD, visible).then(settle, settle)
   }
 }

@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      # devDependencies point at published @deepseek-ai/* 0.2.2-rc.1 packages, so a
+          node-version: 24
+      # devDependencies point at published @deepseek-ai/* 0.4.0-rc.1 packages, so a
       # plain install gives us the real host typings. Every `@deepseek-ai/dsh-*`
       # import in the bundle stays external (declared optional-peer, provided by
       # the host profile).
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Typecheck against the target host typings
         run: npm run typecheck
       - name: Build the installable bundle

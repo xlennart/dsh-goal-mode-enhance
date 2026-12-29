@@ -57,7 +57,7 @@ new Function('require', code)((name) => {
 })
 
 if (handshake === undefined) fail('bundle did not call window.__ModuleLoader__.load')
-if (handshake.id !== 'dsh-goal-mode') fail(`loader id is ${JSON.stringify(handshake.id)}, expected "dsh-goal-mode"`)
+if (handshake.id !== '@xlennart/dsh-goal-mode') fail(`loader id is ${JSON.stringify(handshake.id)}, expected "@xlennart/dsh-goal-mode"`)
 if (typeof handshake.factory !== 'function') fail('handshake carries no factory')
 
 const exports = handshake.factory((name) => {
@@ -68,7 +68,7 @@ const exports = handshake.factory((name) => {
 
 if (typeof exports.apply !== 'function') fail('factory exports no apply()')
 if (!Array.isArray(exports.inject)) fail('factory exports no inject list')
-for (const service of ['slots', 'sessions', 'remote', 'remote.goals', 'locale', 'configForms']) {
+for (const service of ['slots', 'sessions', 'remote', 'remote:goals', 'locale', 'configForms']) {
   if (!exports.inject.includes(service)) fail(`inject list is missing the ${service} service`)
 }
 
@@ -78,6 +78,9 @@ const injectedSlots = []
 const reported = []
 const log = (...args) => reported.push(args.join(' '))
 
+let settings, publish
+let persisted = true
+const writes = []
 const stub = {
   effect: (fn, label) => { log('effect', label); fn(); return () => {} },
   locale: {
@@ -105,9 +108,9 @@ const stub = {
   },
   configForms: {
     get: () => ({
-      getSnapshot: () => ({ value: undefined }),
-      subscribe: () => () => {},
-      set: async () => ({ ok: true }),
+      getSnapshot: () => ({ value: { composerEntryVisible: persisted } }),
+      subscribe: fn => { publish = fn; return () => {} },
+      set: () => new Promise(resolve => writes.push(resolve)),
     }),
   },
   slots: {
@@ -119,6 +122,7 @@ const stub = {
     register: (spec, component) => {
       if (typeof component !== 'function') fail(`slot ${spec.name}: ${spec.id} registered no component`)
       if (typeof spec.inject !== 'function') fail(`slot ${spec.name}: ${spec.id} declares no inject factory`)
+      if (spec.name === 'settings.general.item') settings = spec.inject()
       registrations.push([spec.name, spec.id])
       return () => {}
     },
@@ -135,5 +139,23 @@ for (const expected of EXPECTED_REGISTRATIONS) {
   }
   if (!injectedSlots.includes(name)) fail(`slot ${name} was never injected`)
 }
+
+// A delayed acknowledgement must not undo a newer toggle.
+const visible = () => settings.hooks.composerEntryVisible.getSnapshot()
+settings.setComposerEntryVisible(false)
+settings.setComposerEntryVisible(true)
+persisted = false
+publish()
+writes.shift()(true)
+await Promise.resolve()
+if (!visible()) fail('intermediate snapshot reverted the latest click')
+persisted = true
+publish()
+writes.shift()(true)
+await Promise.resolve()
+settings.setComposerEntryVisible(false)
+writes.shift()(false)
+await Promise.resolve()
+if (!visible()) fail('failed preference write did not restore persisted value')
 
 console.log(`smoke: OK client bundle ${handshake.id} — ${registrations.length} registrations: ${registrations.map(([n, i]) => `${n}:${i}`).join(', ')}`)

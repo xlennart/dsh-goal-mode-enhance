@@ -12,10 +12,22 @@ export const STYLE_ID = 'dsh-goal-mode-style'
 
 /** The goal-mode surface's injected stylesheet text. */
 export const cssText = `
-.dsh_gm_dock {
+.dsh_gm_dock,
+.dsh_gm_form {
+  max-width: calc(var(--dsh-composer-card-max-width) - 4 * var(--dsh-composer-dock-inset));
   box-sizing: border-box;
   width: calc(100% - var(--dsh-composer-side-clearance) - var(--dsh-composer-side-clearance) - var(--dsh-composer-dock-inset) - var(--dsh-composer-dock-inset) - var(--dsh-composer-dock-inset) - var(--dsh-composer-dock-inset));
   margin: 0 auto;
+}
+.dsh_gm_dock {
+  container: goal-dock / inline-size;
+}
+.dsh_gm_summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
 }
 .dsh_gm_bar {
   box-sizing: border-box;
@@ -32,6 +44,20 @@ export const cssText = `
   display: flex;
   flex-wrap: wrap;
   color: var(--dsw-alias-label-tertiary);
+}
+@container goal-dock (max-width: 560px) {
+  .dsh_gm_bar {
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .dsh_gm_summary {
+    flex: 0 0 100%;
+    gap: 6px;
+  }
+  .dsh_gm_bar .dsh_gm_progress { display: none; }
+  .dsh_gm_bar .dsh_gm_rounds { margin-right: auto; }
+  .dsh_gm_bar .dsh_gm_iconBtn { width: 32px; height: 32px; }
+  .dsh_gm_bar .dsh_gm_badgeCap { display: none; }
 }
 .dsh_gm_label {
   flex: none;
@@ -94,9 +120,6 @@ export const cssText = `
   padding: 0 4px;
 }
 .dsh_gm_form {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: calc(var(--dsh-composer-card-max-width) - 4 * var(--dsh-composer-dock-inset));
   border: 1px solid var(--dsw-alias-border-l1);
   background: var(--dsw-specific-tip);
   border-radius: 12px;
@@ -134,7 +157,8 @@ export const cssText = `
 }
 .dsh_gm_roundsInput {
   box-sizing: border-box;
-  width: 120px;
+  width: 136px;
+  min-width: 90px;
   height: 26px;
   border: 1px solid var(--dsw-alias-border-l2);
   background: var(--dsw-alias-bg-base);
@@ -144,7 +168,7 @@ export const cssText = `
   padding: 0 8px;
   font-size: 13px;
   line-height: 20px;
-  flex: none;
+  flex: 0 1 136px;
 }
 .dsh_gm_btn {
   flex: none;
@@ -301,6 +325,9 @@ export const cssText = `
   font-weight: 600;
   color: var(--dsw-alias-label-primary);
   line-height: 20px;
+}
+.dsh_gm_preference {
+  padding: 14px 0;
 }
 .dsh_gm_settingsCard {
   border: 1px solid var(--dsw-alias-border-l1);

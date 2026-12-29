@@ -71,7 +71,7 @@ export function GoalSettingsSection({ useSessions, t }: GoalSettingsSectionProps
       {goal === null
         ? (
           <div className="dsh_gm_settingsCard dsh_gm_settingsPageCard">
-            <div style={{ fontSize: 13, color: 'var(--dsw-alias-label-tertiary)', lineHeight: 20 }}>
+            <div style={{ fontSize: 13, color: 'var(--dsw-alias-label-tertiary)', lineHeight: '20px' }}>
               {t('settings.section.empty')}
             </div>
           </div>

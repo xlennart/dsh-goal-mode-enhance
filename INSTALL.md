@@ -1,5 +1,7 @@
 # 安装指南
 
+安装 0.3.0 前请先用 `dsh plugin --profile web remove dsh-goal-mode` 移除旧版（仅限已安装旧版的用户）。运行 `dsh plugin --profile web add @xlennart/dsh-goal-mode@^0.3.0`，然后重启 Web。请勿同时加载新旧两个包。
+
 本仓库提供两种形态：**A 正式插件包**（推荐，稳定、可注册安装）与 **B 动态插件源码**（备选，会话内加载）。
 
 ## 形态 A：正式插件（推荐）
@@ -10,21 +12,21 @@
 
 ```sh
 # 1. 从 Release 下载 tarball（最新或固定版本）：
-#    https://github.com/xlennart/dsh-goal-mode-enhance/releases/latest/download/dsh-goal-mode-0.2.1.tgz
+#    https://github.com/xlennart/dsh-goal-mode-enhance/releases/latest/download/xlennart-dsh-goal-mode-0.3.0.tgz
 
 # 2. 装进 web profile（指向下载的 tgz 文件）
-dsh plugin --profile web add E:\downloads\dsh-goal-mode-0.2.1.tgz
+dsh plugin --profile web add E:\downloads\xlennart-dsh-goal-mode-0.3.0.tgz
 
 # 3. 重启 DSH Desktop（或重启 dsh web）
 ```
 
-> 说明：插件运行所需的 `@deepseek-ai/dsh-*`（0.2.2-rc.1 已公开发布）在包内以 optional peer 声明，
+> 说明：插件运行所需的 `@deepseek-ai/dsh-*`（0.4.0-rc.1 已公开发布）在包内以 optional peer 声明，
 > 由宿主 profile 提供，tarball 内不含、也不需要它们；开发依赖已统一为公开发布版本，**不再**要求
-> 本地 deepseek-harness 源码克隆。兼容性由包自身 `engines.dsh`（`>=0.2.2-rc.1 <0.3.0-0`）判定。
+> 本地 deepseek-harness 源码克隆。兼容性由包自身 `engines.dsh`（`>=0.4.0-rc.1 <0.5.0-0`）判定。
 
 ### 方式 A2：本地构建后安装（开发者）
 
-要求：Node.js 22+（开发依赖均为公开发布版 `0.2.2-rc.1`，不再需要 deepseek-harness 源码克隆）。
+要求：Node.js 22+（开发依赖均为公开发布版 `0.4.0-rc.1`，不再需要 deepseek-harness 源码克隆）。
 
 ```sh
 # 1. 安装依赖并构建
@@ -40,7 +42,7 @@ dsh plugin --profile web add file:/path/to/dsh-goal-mode
 卸载：
 
 ```sh
-dsh plugin --profile web remove dsh-goal-mode
+dsh plugin --profile web remove @xlennart/dsh-goal-mode
 ```
 
 ### 更新本地插件
