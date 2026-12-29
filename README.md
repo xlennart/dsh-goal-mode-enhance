@@ -1,12 +1,47 @@
 # dsh-goal-mode
 
-安装 0.3.0 前请先用 `dsh plugin --profile web remove dsh-goal-mode` 移除旧版（仅限已安装旧版的用户）。运行 `dsh plugin --profile web add @xlennart/dsh-goal-mode@^0.3.0`，然后重启 Web。请勿同时加载新旧两个包。
-
 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web 界面提供**可视化 goal 模式**的插件。
 
 把原本只能靠对话命令（`/goal`）和模型工具（`create_goal` / `get_goal` / `update_goal`）操作的目标系统，变成**看得见、点得动**的界面。
 
 English | [中文](README.zh.md)
+
+## 通过 npm 安装（推荐）
+
+[**@xlennart/dsh-goal-mode**](https://www.npmjs.com/package/@xlennart/dsh-goal-mode) 已包含构建产物。以下命令由 DSH 从 npm 下载插件并注册到 `web` profile，无需克隆仓库或运行 `npm install -g`。插件 0.3.0 已在 DSH 0.4.0-rc.1 上验证。
+
+### 首次安装
+
+在终端中运行以下命令，然后重启 DSH Web。打开工作区，在输入框工具行点击 ◎ 即可创建目标。
+
+```sh
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+```
+
+`^0.3.0` 允许更新到兼容的 0.3.x 版本。如需安装指定版本，或刚发布的版本暂时无法按范围解析，可使用 `dsh plugin --profile web add "@xlennart/dsh-goal-mode@0.3.0"`。
+
+### 从旧包或本地 tgz 迁移
+
+如果原来安装的是无作用域的 `dsh-goal-mode`（如 0.2.1），请依次执行以下两条命令，完成后再重启 Web，避免同时加载两个目标栏。
+
+```sh
+dsh plugin --profile web remove dsh-goal-mode
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+```
+
+如果已通过本地 tgz 安装带 `@xlennart/` 的新版，只需重新执行首次安装命令，即可切换到 npm 来源。两种安装方式共用 `ui-goal-mode` 设置。
+
+### 检查版本与后续更新
+
+```sh
+# 查看 web profile 实际安装的版本
+dsh plugin --profile web list "@xlennart/dsh-goal-mode" --depth 0
+
+# 从 npm 更新，完成后重启 DSH Web
+dsh plugin --profile web update "@xlennart/dsh-goal-mode"
+```
+
+如果看不到 ◎，请在「设置 → 通用设置」中开启「在输入框工具行显示目标入口」。
 
 ## 两种形态
 
@@ -56,9 +91,10 @@ English | [中文](README.zh.md)
 
 数据本身存储在会话日志（`goal/change` 事件），持久化由引擎保证，插件只负责展示与操作。
 
-## 安装
+## 其他安装方式
 
-- **形态 A（正式插件）**：推荐直接使用 [Release 预构建 tarball](https://github.com/xlennart/dsh-goal-mode-enhance/releases/latest/download/xlennart-dsh-goal-mode-0.3.0.tgz)——`dsh plugin --profile web add <tgz 路径>` 后重启即可；开发者本地构建方式见 [INSTALL.md](./INSTALL.md)。已验证的 DSH 版本兼容性结论见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
+如需下载 [GitHub Release 预构建包](https://github.com/xlennart/dsh-goal-mode-enhance/releases/tag/v0.3.0) 或从源码构建，请参阅 [安装指南](./INSTALL.md) 和 [兼容性说明](./COMPATIBILITY.md)。
+
 - **形态 B（动态插件）**：见 `host.js` / `client.js` 顶部注释，会话内 `cordis_define` + `cordis_run` 加载。
 
 ## 仓库结构
