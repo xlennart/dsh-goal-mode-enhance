@@ -1,5 +1,9 @@
 # 兼容性 / Compatibility
 
+## 0.3.0 · DSH 0.4.0-rc.1
+
+包名改为 `@xlennart/dsh-goal-mode`，设置仍使用 `ui-goal-mode`。客户端通过 `remote:goals` 等待服务就绪，调用仍走 `ctx.remote.goals`。开发环境使用 React 19、Cordis 4.3 和同版本 DSH 依赖。声明范围为 `>=0.4.0-rc.1 <0.5.0-0`，验证目标为 0.4.0-rc.1。以下为历史版本记录。
+
 ## 已验证环境（Verified environment）
 
 | 项 | 值 |

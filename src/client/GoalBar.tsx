@@ -85,6 +85,8 @@ export function GoalCreateForm({ onCreate, onCancel, pending, t }: {
 }) {
   const [draft, setDraft] = useState('')
   const [draftRounds, setDraftRounds] = useState('')
+  const submitting = useRef(false)
+  const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const roundsValue = (): number | undefined => {
@@ -95,10 +97,20 @@ export function GoalCreateForm({ onCreate, onCancel, pending, t }: {
 
   const handleCreate = useCallback(async () => {
     const trimmed = draft.trim()
-    if (trimmed === '') return
-    const result = await onCreate(trimmed, roundsValue())
-    if (!result.ok) setError(`${result.error.message} (${result.error.code})`)
-  }, [draft, draftRounds, onCreate])
+    if (trimmed === '' || pending || submitting.current) return
+    submitting.current = true
+    setSaving(true)
+    setError(null)
+    try {
+      const result = await onCreate(trimmed, roundsValue())
+      if (!result.ok) setError(`${result.error.message} (${result.error.code})`)
+    } catch (error) {
+      setError(String(error))
+    } finally {
+      submitting.current = false
+      setSaving(false)
+    }
+  }, [draft, draftRounds, onCreate, pending])
 
   return (
     <div className="dsh_gm_form" data-goal-bar>
@@ -125,10 +137,10 @@ export function GoalCreateForm({ onCreate, onCancel, pending, t }: {
           onChange={(e) => { setDraftRounds(e.target.value) }}
           aria-label={t('edit.rounds')}
         />
-        <button type="button" className="dsh_gm_btnPrimary" onClick={() => { void handleCreate() }} disabled={pending || draft.trim() === ''}>
+        <button type="button" className="dsh_gm_btnPrimary" onClick={() => { void handleCreate() }} disabled={pending || saving || draft.trim() === ''}>
           {t('create.submit')}
         </button>
-        <button type="button" className="dsh_gm_btn" onClick={onCancel} disabled={pending}>
+        <button type="button" className="dsh_gm_btn" onClick={onCancel} disabled={pending || saving}>
           {t('create.cancel')}
         </button>
       </div>
@@ -172,11 +184,17 @@ export function GoalBar({ goal, roundsStarted, onCreate, onEdit, onPause, onResu
     pendingRef.current = true
     setPending(true)
     setActionError(null)
-    const result = await action()
-    pendingRef.current = false
-    setPending(false)
-    if (!result.ok) setActionError(`${result.error.message} (${result.error.code})`)
-    return result
+    try {
+      const result = await action()
+      if (!result.ok) setActionError(`${result.error.message} (${result.error.code})`)
+      return result
+    } catch (error) {
+      setActionError(String(error))
+      return undefined
+    } finally {
+      pendingRef.current = false
+      setPending(false)
+    }
   }, [])
 
   const roundsValue = (): number | undefined => {
@@ -263,9 +281,11 @@ export function GoalBar({ goal, roundsStarted, onCreate, onEdit, onPause, onResu
     return (
       <div className="dsh_gm_dock" data-goal-bar>
         <div className="dsh_gm_bar">
-          {CheckGlyph()}
-          <span className="dsh_gm_label">{t('phase.complete')}</span>
-          <span className="dsh_gm_objective" title={goal.objective}>{goal.objective}</span>
+          <div className="dsh_gm_summary">
+            {CheckGlyph()}
+            <span className="dsh_gm_label">{t('phase.complete')}</span>
+            <span className="dsh_gm_objective" title={goal.objective}>{goal.objective}</span>
+          </div>
           <span className="dsh_gm_rounds">{roundsCopy(goal, roundsStarted, t)}</span>
           <button type="button" className="dsh_gm_btnPrimary" onClick={() => { setMode('create') }} disabled={pending}>
             {t('empty.create')}
@@ -304,9 +324,11 @@ export function GoalBar({ goal, roundsStarted, onCreate, onEdit, onPause, onResu
   return (
     <div className="dsh_gm_dock" data-goal-bar>
       <div className="dsh_gm_bar">
-        {GoalGlyph()}
-        <span className="dsh_gm_label">{t(PHASE_LABELS[goal.phase])}</span>
-        <span className="dsh_gm_objective" title={goal.objective}>{goal.objective}</span>
+        <div className="dsh_gm_summary">
+          {GoalGlyph()}
+          <span className="dsh_gm_label">{t(PHASE_LABELS[goal.phase])}</span>
+          <span className="dsh_gm_objective" title={goal.objective}>{goal.objective}</span>
+        </div>
         {goal.maxGoalRounds > 0 && (
           <span className="dsh_gm_progress" aria-hidden="true">
             <span className="dsh_gm_progressFill" style={{ width: `${progress}%` }} />

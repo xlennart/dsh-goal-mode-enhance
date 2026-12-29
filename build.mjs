@@ -40,7 +40,7 @@ await build({
   jsx: 'automatic',
   external: [...dshExternal, 'react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'scheduler'],
   banner: {
-    js: "window.__ModuleLoader__.load({ id: 'dsh-goal-mode', factory: (require) => { var module = { exports: {} }; var exports = module.exports;",
+    js: "window.__ModuleLoader__.load({ id: '@xlennart/dsh-goal-mode', factory: (require) => { var module = { exports: {} }; var exports = module.exports;",
   },
   footer: {
     js: 'return module.exports; } });',
@@ -58,8 +58,3 @@ for (const moduleName of forbiddenClientRequires) {
     throw new Error(`client bundle contains forbidden Host runtime import: ${moduleName}`)
   }
 }
-
-// Type declarations are generated separately (`pnpm run typecheck` proves the
-// program; tsc -p emits lib/types). Bundling stops here: the dsh loader reads
-// lib/index.js and lib/client.js only, so declaration emit is not required
-// for installation.

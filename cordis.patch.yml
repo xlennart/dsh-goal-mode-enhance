@@ -4,4 +4,4 @@
 # name migrates into this entry's config override.
 - insert:
     - id: ui-goal-mode
-      name: dsh-goal-mode
+      name: '@xlennart/dsh-goal-mode'

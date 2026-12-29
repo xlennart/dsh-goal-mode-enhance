@@ -27,13 +27,13 @@ export type ComposerEntryRowProps =
 export function ComposerEntryRow({ useComposerEntryVisible, setComposerEntryVisible, t }: ComposerEntryRowProps) {
   const visible = useComposerEntryVisible(value => value)
   return (
-    <div className="dsh_gm_settingsCard">
+    <div className="dsh_gm_preference">
       <div className="dsh_gm_settingsRow">
         <div style={{ minWidth: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <div style={{ fontSize: 14, lineHeight: 22, color: 'var(--dsw-alias-label-primary)' }}>
+          <div style={{ fontSize: 14, lineHeight: '22px', color: 'var(--dsw-alias-label-primary)' }}>
             {t('settings.composerEntry.title')}
           </div>
-          <div style={{ fontSize: 12, lineHeight: 18, color: 'var(--dsw-alias-label-tertiary)' }}>
+          <div style={{ fontSize: 12, lineHeight: '18px', color: 'var(--dsw-alias-label-tertiary)' }}>
             {t('settings.composerEntry.description')}
           </div>
         </div>

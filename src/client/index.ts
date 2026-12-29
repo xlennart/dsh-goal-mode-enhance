@@ -43,7 +43,7 @@ import { en, NS, zh } from './locales.ts'
 import { cssText, STYLE_ID } from './styles.ts'
 
 /** Required services for the dock, composer entry, settings row, Remote mutations, preferences, and copy. */
-export const inject = ['slots', 'sessions', 'remote', 'remote.goals', 'locale', 'configForms']
+export const inject = ['slots', 'sessions', 'remote', 'remote:goals', 'locale', 'configForms']
 
 /** The goal-mode viewing store handle: expanded/collapsed, shared by dock and composer entry. */
 export function createGoalModeStore(): GoalModeViewHandle {

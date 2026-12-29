@@ -1,5 +1,7 @@
 # dsh-goal-mode
 
+安装 0.3.0 前请先用 `dsh plugin --profile web remove dsh-goal-mode` 移除旧版（仅限已安装旧版的用户）。运行 `dsh plugin --profile web add @xlennart/dsh-goal-mode@^0.3.0`，然后重启 Web。请勿同时加载新旧两个包。
+
 为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web 界面提供**可视化 goal 模式**的插件。
 
 把原本只能靠对话命令（`/goal`）和模型工具（`create_goal` / `get_goal` / `update_goal`）操作的目标系统，变成**看得见、点得动**的界面。
@@ -56,7 +58,7 @@ English | [中文](README.zh.md)
 
 ## 安装
 
-- **形态 A（正式插件）**：推荐直接使用 [Release 预构建 tarball](https://github.com/xlennart/dsh-goal-mode-enhance/releases/latest/download/dsh-goal-mode-0.2.1.tgz)——`dsh plugin --profile web add <tgz 路径>` 后重启即可；开发者本地构建方式见 [INSTALL.md](./INSTALL.md)。已验证的 DSH 版本兼容性结论见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
+- **形态 A（正式插件）**：推荐直接使用 [Release 预构建 tarball](https://github.com/xlennart/dsh-goal-mode-enhance/releases/latest/download/xlennart-dsh-goal-mode-0.3.0.tgz)——`dsh plugin --profile web add <tgz 路径>` 后重启即可；开发者本地构建方式见 [INSTALL.md](./INSTALL.md)。已验证的 DSH 版本兼容性结论见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
 - **形态 B（动态插件）**：见 `host.js` / `client.js` 顶部注释，会话内 `cordis_define` + `cordis_run` 加载。
 
 ## 仓库结构
@@ -90,7 +92,7 @@ dsh-goal-mode/
 
 ## 要求
 
-- DeepSeek Harness（Web GUI，`web` profile）`@deepseek-ai/*` **0.2.2-rc.1及以上**（Session 标准 props 由 `dsh-client-ui-session` 提供，兼容性由 `engines.dsh` 判定；插件 0.2.0 对应 0.2.0-rc.2，0.1.0 对应 0.1.1-rc.2）
+- DeepSeek Harness（Web GUI，`web` profile）`@deepseek-ai/*` **0.4.0-rc.1（0.4.x）**（Session 标准 props 由 `dsh-client-ui-session` 提供，兼容性由 `engines.dsh` 判定；插件 0.2.0 对应 0.2.0-rc.2，0.1.0 对应 0.1.1-rc.2）
 - 目标系统内置（`goals` 服务 + `goal` 投影）
 
 ## License
