@@ -8,17 +8,17 @@
 
 ## 通过 npm 安装（推荐）
 
-[**@xlennart/dsh-goal-mode**](https://www.npmjs.com/package/@xlennart/dsh-goal-mode) 已包含构建产物。以下命令由 DSH 从 npm 下载插件并注册到 `web` profile，无需克隆仓库或运行 `npm install -g`。插件 0.3.0 已在 DSH 0.4.0-rc.1 上验证。
+[**@xlennart/dsh-goal-mode**](https://www.npmjs.com/package/@xlennart/dsh-goal-mode) 已包含构建产物。以下命令由 DSH 从 npm 下载插件并注册到 `web` profile，无需克隆仓库或运行 `npm install -g`。插件 0.3.1 已在 DSH 0.4.0-rc.2 上验证。
 
 ### 首次安装
 
 在终端中运行以下命令，然后重启 DSH Web。打开工作区，在输入框工具行点击 ◎ 即可创建目标。
 
 ```sh
-dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.1"
 ```
 
-`^0.3.0` 允许更新到兼容的 0.3.x 版本。如需安装指定版本，或刚发布的版本暂时无法按范围解析，可使用 `dsh plugin --profile web add "@xlennart/dsh-goal-mode@0.3.0"`。
+`^0.3.1` 允许更新到兼容的 0.3.x 版本。如需安装指定版本，或刚发布的版本暂时无法按范围解析，可使用 `dsh plugin --profile web add "@xlennart/dsh-goal-mode@0.3.1"`。
 
 ### 从旧包或本地 tgz 迁移
 
@@ -26,7 +26,7 @@ dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
 
 ```sh
 dsh plugin --profile web remove dsh-goal-mode
-dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.1"
 ```
 
 如果已通过本地 tgz 安装带 `@xlennart/` 的新版，只需重新执行首次安装命令，即可切换到 npm 来源。两种安装方式共用 `ui-goal-mode` 设置。
@@ -93,7 +93,7 @@ dsh plugin --profile web update "@xlennart/dsh-goal-mode"
 
 ## 其他安装方式
 
-如需下载 [GitHub Release 预构建包](https://github.com/xlennart/dsh-goal-mode-enhance/releases/tag/v0.3.0) 或从源码构建，请参阅 [安装指南](./INSTALL.md) 和 [兼容性说明](./COMPATIBILITY.md)。
+如需下载 [GitHub Release 预构建包](https://github.com/xlennart/dsh-goal-mode-enhance/releases/tag/v0.3.1) 或从源码构建，请参阅 [安装指南](./INSTALL.md) 和 [兼容性说明](./COMPATIBILITY.md)。
 
 - **形态 B（动态插件）**：见 `host.js` / `client.js` 顶部注释，会话内 `cordis_define` + `cordis_run` 加载。
 
@@ -128,7 +128,7 @@ dsh-goal-mode/
 
 ## 要求
 
-- DeepSeek Harness（Web GUI，`web` profile）`@deepseek-ai/*` **0.4.0-rc.1（0.4.x）**（Session 标准 props 由 `dsh-client-ui-session` 提供，兼容性由 `engines.dsh` 判定；插件 0.2.0 对应 0.2.0-rc.2，0.1.0 对应 0.1.1-rc.2）
+- DeepSeek Harness（Web GUI，`web` profile）`@deepseek-ai/*` **0.4.0-rc.1 起的 0.4.x**（Session 标准 props 由 `dsh-client-ui-session` 提供，兼容性由 `engines.dsh` 判定；插件 0.2.0 对应 0.2.0-rc.2，0.1.0 对应 0.1.1-rc.2）
 - 目标系统内置（`goals` 服务 + `goal` 投影）
 
 ## License
