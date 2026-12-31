@@ -1,0 +1,53 @@
+name: Publish npm
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (for example v1.2.5)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'xlennart/dsh-goal-mode-enhance' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify release identity and npm version
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          node dev/verify-npm-release.mjs
+          npm --version
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: node -e "import('./lib/index.js').then(m=>{if(typeof m.apply!=='function')process.exit(1)})"
+      - name: Pack and publish through OIDC
+        run: |
+          archive=$(npm pack --ignore-scripts --json | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8'))[0].filename")
+          npm publish "$archive" --ignore-scripts --access public --provenance --tag "$NPM_DIST_TAG"
