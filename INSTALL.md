@@ -6,17 +6,17 @@
 
 ### 方式 A1：通过 npm 安装（推荐）
 
-[**@xlennart/dsh-goal-mode**](https://www.npmjs.com/package/@xlennart/dsh-goal-mode) 已包含构建产物。以下命令由 DSH 从 npm 下载插件并注册到 `web` profile，无需克隆仓库或运行 `npm install -g`。插件 0.3.0 已在 DSH 0.4.0-rc.1 上验证。
+[**@xlennart/dsh-goal-mode**](https://www.npmjs.com/package/@xlennart/dsh-goal-mode) 已包含构建产物。以下命令由 DSH 从 npm 下载插件并注册到 `web` profile，无需克隆仓库或运行 `npm install -g`。插件 0.3.1 已在 DSH 0.4.0-rc.2 上验证。
 
 #### 首次安装
 
 在终端中运行以下命令，然后重启 DSH Web。打开工作区，在输入框工具行点击 ◎ 即可创建目标。
 
 ```sh
-dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.1"
 ```
 
-`^0.3.0` 允许更新到兼容的 0.3.x 版本。如需安装指定版本，或刚发布的版本暂时无法按范围解析，可使用 `dsh plugin --profile web add "@xlennart/dsh-goal-mode@0.3.0"`。
+`^0.3.1` 允许更新到兼容的 0.3.x 版本。如需安装指定版本，或刚发布的版本暂时无法按范围解析，可使用 `dsh plugin --profile web add "@xlennart/dsh-goal-mode@0.3.1"`。
 
 #### 从旧包或本地 tgz 迁移
 
@@ -24,7 +24,7 @@ dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
 
 ```sh
 dsh plugin --profile web remove dsh-goal-mode
-dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.0"
+dsh plugin --profile web add "@xlennart/dsh-goal-mode@^0.3.1"
 ```
 
 如果已通过本地 tgz 安装带 `@xlennart/` 的新版，只需重新执行首次安装命令，即可切换到 npm 来源。两种安装方式共用 `ui-goal-mode` 设置。
@@ -47,21 +47,21 @@ dsh plugin --profile web update "@xlennart/dsh-goal-mode"
 
 ```sh
 # 1. 从 Release 下载 tarball（最新或固定版本）：
-#    https://github.com/xlennart/dsh-goal-mode-enhance/releases/download/v0.3.0/xlennart-dsh-goal-mode-0.3.0.tgz
+#    https://github.com/xlennart/dsh-goal-mode-enhance/releases/download/v0.3.1/xlennart-dsh-goal-mode-0.3.1.tgz
 
 # 2. 装进 web profile（指向下载的 tgz 文件）
-dsh plugin --profile web add E:\downloads\xlennart-dsh-goal-mode-0.3.0.tgz
+dsh plugin --profile web add E:\downloads\xlennart-dsh-goal-mode-0.3.1.tgz
 
 # 3. 重启 DSH Desktop（或重启 dsh web）
 ```
 
-> 说明：插件运行所需的 `@deepseek-ai/dsh-*`（0.4.0-rc.1 已公开发布）在包内以 optional peer 声明，
+> 说明：插件运行所需的 `@deepseek-ai/dsh-*`（0.4.0-rc.2 已公开发布）在包内以 optional peer 声明，
 > 由宿主 profile 提供，tarball 内不含、也不需要它们；开发依赖已统一为公开发布版本，**不再**要求
 > 本地 deepseek-harness 源码克隆。兼容性由包自身 `engines.dsh`（`>=0.4.0-rc.1 <0.5.0-0`）判定。
 
 ### 方式 A3：本地构建后安装（开发者）
 
-要求：Node.js 22+（开发依赖均为公开发布版 `0.4.0-rc.1`，不再需要 deepseek-harness 源码克隆）。
+要求：Node.js 22+（开发依赖均为公开发布版 `0.4.0-rc.2`，不再需要 deepseek-harness 源码克隆）。
 
 ```sh
 # 1. 安装依赖并构建

@@ -34,5 +34,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             --title "dsh-goal-mode $GITHUB_REF_NAME" \
-            --notes "Prebuilt installable tarball (lib/ included, no build needed on your machine). Verified against DSH 0.4.0-rc.1. Install: dsh plugin --profile web add <path-to-tgz>, then restart the harness. See COMPATIBILITY.md for the compatible DSH range." \
+            --notes "Prebuilt installable tarball (lib/ included, no build needed on your machine). Verified against DSH 0.4.0-rc.2. Install: dsh plugin --profile web add <path-to-tgz>, then restart the harness. See COMPATIBILITY.md for the compatible DSH range." \
             xlennart-dsh-goal-mode-*.tgz
